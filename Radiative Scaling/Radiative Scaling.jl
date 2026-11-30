@@ -57,7 +57,7 @@ end
 
 Nsample = 10000
 
-for i in 1:150
+for i in 5:100
     samples = [disc_sampling(x,y,i) for _ in 1:Nsample]
     for (i, j, i2, j2) in samples
         #new distance calculation that takes into accoiunt periodic data
