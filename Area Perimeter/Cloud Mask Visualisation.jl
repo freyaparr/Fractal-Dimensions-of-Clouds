@@ -8,8 +8,7 @@ member = 3
 threshold = 0.01
 
 # Load liquid water path data
-file = joinpath(homedir(), "CloudBotanyData", "LWP",
-    "lwp_$(period)_member_$(member).nc")
+file = joinpath(homedir(), "CloudBotanyData", "LWP", "lwp_$(period)_member_$(member).nc")
 
 cloud = NCDataset(file) do ds
     ds["lwp"][:, :]
