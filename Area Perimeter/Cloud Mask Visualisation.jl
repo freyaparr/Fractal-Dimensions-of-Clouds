@@ -10,9 +10,9 @@ threshold = 0.01
 # Load liquid water path data
 file = joinpath(homedir(), "CloudBotanyData", "LWP", "lwp_$(period)_member_$(member).nc")
 
-cloud = NCDataset(file) do ds
-    ds["lwp"][:, :]
-end
+ds = NCDataset(file)
+cloud = ds["lwp"][:, :]
+close(ds)
 
 # Generate binary cloud mask
 mask = makeMask(cloud, threshold; below=false)
